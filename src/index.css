@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* ── Design tokens ────────────────────────────────────────────
+   Primary: charcoal · Accent: warm safety amber · No blue/purple.
+   Signature treatment: spotlight vignette (see .spotlight).       */
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #15171b;
+  --color-ink-deep: #0e1013;
+  --color-ink-soft: #2a2e35;
+  --color-paper: #fbf9f5;
+  --color-mist: #f1ede6;
+  --color-line: #e3ddd3;
+  --color-body: #3a3f47;
+  --color-accent: #f5a623;
+  --color-accent-deep: #d98a0e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Signature treatment: spotlight vignette for drama sections */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 130%;
+  background:
+    radial-gradient(60% 55% at 70% 15%, rgba(245, 166, 35, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 15% 80%, rgba(245, 166, 35, 0.08), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Signature hover: lift — applied to every CTA */
+.cta-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.cta-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(21, 23, 27, 0.45);
+}
+.cta-lift:active {
+  transform: translateY(0);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Dark-surface variant (unlayered, so it wins over utilities like .slot) */
+.slot-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px dashed rgba(245, 166, 35, 0.7);
+  background: rgba(245, 166, 35, 0.12);
+  color: var(--color-accent);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Dashed data slot — intentional "pending owner" chip */
+.slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px dashed var(--color-accent-deep);
+  background: rgba(245, 166, 35, 0.1);
+  color: var(--color-ink);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-lift {
+    transition: none;
+  }
+  .cta-lift:hover {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
